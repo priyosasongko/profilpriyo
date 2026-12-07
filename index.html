@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Priyo Sasongko | Information Systems Student & Aspiring Developer</title>
+  <meta name="description" content="Portofolio Priyo Sasongko, mahasiswa Sistem Informasi Universitas Pamulang yang tertarik pada web development, UI/UX, dan database.">
+  <meta name="theme-color" content="#0b0820">
+
+  <!-- Favicon placeholder (ganti dengan file milikmu jika sudah ada) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Terapkan tema tersimpan sebelum halaman tampil (mencegah kedipan) -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Loading sederhana -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <span class="loader-text">PRIYO.</span>
+  </div>
+
+  <!-- Latar belakang kosmik (murni CSS + canvas ringan) -->
+  <div class="cosmic-bg" aria-hidden="true">
+    <canvas id="starsCanvas"></canvas>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="Kembali ke atas">PRIYO<span>.</span></a>
+
+      <nav aria-label="Navigasi utama">
+        <ul id="navMenu" class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <!-- Tombol CV khusus tampilan mobile (di dalam menu) -->
+          <li class="nav-cv-mobile">
+            <a href="assets/cv-priyo.pdf" class="btn btn-primary btn-sm" download>
+              <i data-lucide="download"></i> Download CV
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema terang atau gelap">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <!-- GANTI: taruh file CV kamu di assets/cv-priyo.pdf -->
+        <a href="assets/cv-priyo.pdf" class="btn btn-primary btn-sm nav-cv-desktop" download>
+          <i data-lucide="download"></i> Download CV
+        </a>
+        <button id="navToggle" class="icon-btn nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+          <i data-lucide="menu" class="icon-menu"></i>
+          <i data-lucide="x" class="icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="badge reveal"><span class="dot"></span> Available for Internship</span>
+          <p class="hero-hello reveal">HELLO, I'M</p>
+          <h1 class="hero-name reveal">Priyo Sasongko</h1>
+          <h2 class="hero-headline reveal">Information Systems Student &amp; Aspiring Developer</h2>
+          <p class="hero-typing reveal" aria-live="off">
+            Interested in <span id="typingText" class="typing-text"></span><span class="cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-desc reveal">
+            Saya merupakan mahasiswa Sistem Informasi yang tertarik pada pengembangan web, teknologi digital, desain antarmuka, dan solusi sistem informasi. Saya senang belajar, mengembangkan ide, serta membangun proyek yang dapat memberikan manfaat nyata.
+          </p>
+
+          <div class="hero-buttons reveal">
+            <a href="#projects" class="btn btn-primary">Explore My Projects <i data-lucide="arrow-right"></i></a>
+            <a href="assets/cv-priyo.pdf" class="btn btn-outline" download><i data-lucide="download"></i> Download CV</a>
+          </div>
+
+          <!-- GANTI link sosial media di bawah dengan milikmu -->
+          <div class="social-links reveal">
+            <a href="https://github.com/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+            <a href="https://www.linkedin.com/in/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="https://www.instagram.com/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="mailto:email-kamu@example.com" class="social-link" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-photo reveal">
+          <div class="photo-frame" data-initials="PS">
+            <!-- GANTI: taruh fotomu di assets/images/profile.png -->
+            <img src="priyo.jpg" alt="Foto profil Priyo Sasongko" width="400" height="400">
+          </div>
+          <span class="float-chip chip-1"><i data-lucide="code-2"></i> Web</span>
+          <span class="float-chip chip-2"><i data-lucide="database"></i> Database</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Tentang Saya</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo reveal">
+            <div class="about-frame glass" data-initials="PS">
+              <img src="bali.jpg" alt="Foto Priyo Sasongko" width="400" height="400" loading="lazy">
+            </div>
+          </div>
+
+          <div class="about-text reveal">
+            <p>
+              Hi, saya Priyo Sasongko, mahasiswa semester 5 Program Studi Sistem Informasi di Universitas Pamulang. Saya memiliki ketertarikan pada teknologi informasi, pengembangan website, database, analisis sistem, dan desain digital. Saya terus mengembangkan kemampuan melalui pembelajaran, eksplorasi teknologi, serta proyek pribadi dan akademik. Saya ingin menjadi seseorang yang mampu menggabungkan teknologi, kreativitas, dan pemecahan masalah untuk membangun solusi yang berguna.
+            </p>
+
+            <div class="info-grid">
+              <div class="info-item glass">
+                <i data-lucide="graduation-cap"></i>
+                <div><span class="info-label">Pendidikan</span><strong>Universitas Pamulang</strong></div>
+              </div>
+              <div class="info-item glass">
+                <i data-lucide="book-open"></i>
+                <div><span class="info-label">Program Studi</span><strong>Sistem Informasi</strong></div>
+              </div>
+              <div class="info-item glass">
+                <i data-lucide="user"></i>
+                <div><span class="info-label">Status</span><strong>Mahasiswa (Semester 5)</strong></div>
+              </div>
+              <div class="info-item glass">
+                <i data-lucide="sparkles"></i>
+                <div><span class="info-label">Minat</span><strong>Web, UI/UX, Database, Technology</strong></div>
+              </div>
+            </div>
+
+            <!-- Statistik: ubah angkanya sesuai kondisimu. Jumlah proyek terisi otomatis dari projects.js -->
+            <div class="stats-grid">
+              <div class="stat-card glass"><span class="stat-number">5</span><span class="stat-label">Semester</span></div>
+              <div class="stat-card glass"><span id="statProjects" class="stat-number">0</span><span class="stat-label">Projects</span></div>
+              <div class="stat-card glass"><span class="stat-number">5</span><span class="stat-label">Bidang Minat</span></div>
+              <div class="stat-card glass"><span class="stat-number">0</span><span class="stat-label">Sertifikat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Skills</span>
+          <h2 class="section-title">Kemampuan Saya</h2>
+          <p class="section-desc">
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <!-- A. Programming & Development -->
+          <article class="skill-card glass reveal">
+            <h3 class="skill-title"><i data-lucide="code-2"></i> Programming &amp; Development</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">HTML</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">CSS</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">Java</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">Flutter</span><span class="skill-level">Learning</span></div>
+                <div class="skill-bar"><span class="skill-fill level-learning"></span></div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- B. Database & Systems -->
+          <article class="skill-card glass reveal">
+            <h3 class="skill-title"><i data-lucide="database"></i> Database &amp; Systems</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">MySQL</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">Database Design</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">ERD</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">System Analysis</span><span class="skill-level">Beginner</span></div>
+                <div class="skill-bar"><span class="skill-fill level-beginner"></span></div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row"><span class="skill-name">UML</span><span class="skill-level">Learning</span></div>
+                <div class="skill-bar"><span class="skill-fill level-learning"></span></div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- C. Tools -->
+          <article class="skill-card glass reveal">
+            <h3 class="skill-title"><i data-lucide="wrench"></i> Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Visual Studio Code</li>
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">Figma</li>
+              <li class="tag">Microsoft Office</li>
+            </ul>
+          </article>
+
+          <!-- D. Soft Skills -->
+          <article class="skill-card glass reveal">
+            <h3 class="skill-title"><i data-lucide="heart"></i> Soft Skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Problem Solving</li>
+              <li class="tag">Teamwork</li>
+              <li class="tag">Communication</li>
+              <li class="tag">Adaptability</li>
+              <li class="tag">Continuous Learning</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Projects</span>
+          <h2 class="section-title">Proyek Saya</h2>
+          <p class="section-note">
+            <i data-lucide="lightbulb"></i>
+          </p>
+        </div>
+
+        <!-- Filter kategori (nilai data-filter harus sama dengan "category" di projects.js) -->
+        <div id="projectFilters" class="filter-bar reveal" role="group" aria-label="Filter proyek">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="web">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="uiux">UI/UX</button>
+          <button type="button" class="filter-btn" data-filter="system">System Information</button>
+          <button type="button" class="filter-btn" data-filter="academic">Academic Projects</button>
+        </div>
+
+        <!-- Kartu proyek dibuat otomatis oleh script.js dari projects.js -->
+        <div id="projectGrid" class="project-grid"></div>
+        <p id="projectEmpty" class="empty-state" hidden>Belum ada proyek pada kategori ini.</p>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE & EDUCATION ===================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Experience &amp; Education</span>
+          <h2 class="section-title">Pendidikan &amp; Pengalaman</h2>
+        </div>
+
+        <div class="timeline-grid">
+
+          <!-- Education -->
+          <div class="timeline-col reveal">
+            <h3 class="timeline-heading"><i data-lucide="graduation-cap"></i> Education</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">20XX - Sekarang</span> <!-- GANTI tahun -->
+                <h4>Universitas Pamulang</h4>
+                <p>Program Studi Sistem Informasi, Semester 5</p>
+              </li>
+            </ol>
+          </div>
+    <!-- ===================== CERTIFICATES ===================== -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Certificates &amp; Achievements</span>
+          <h2 class="section-title">Sertifikat &amp; Pencapaian</h2>
+          <p class="section-note">
+            <i data-lucide="lightbulb"></i>
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <!-- Salin blok <article> ini untuk menambah sertifikat -->
+          <article class="cert-card glass reveal">
+            <div class="cert-thumb" data-initials="CERT">
+              <!-- GANTI: gambar sertifikat di assets/images/ -->
+              <img src="webi.png" alt="Thumbnail sertifikat contoh" loading="lazy">
+            </div>
+            <div class="cert-body">
+              <span class="cert-type"><i data-lucide="award"></i> Sertifikat Kursus</span>
+              <h3>AI-DRIVEN DIGITAL TRASFORMATI
+              </h3>
+              <p class="cert-issuer">Anjar Setiawan, S.Kom,M.Kom
+              <span class="cert-year">2026</span>
+              <a href="" class="btn btn-outline btn-sm" data-placeholder="Link sertifikat masih placeholder. Ganti href di index.html.">
+                View Certificate <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="cert-card glass reveal">
+            <div class="cert-thumb" data-initials="EVENT">
+              <img src="sertifwebinar.jpeg" alt="Thumbnail workshop contoh" loading="lazy">
+            </div>
+            <div class="cert-body">
+              <span class="cert-type"><i data-lucide="award"></i> Workshop / Seminar</span>
+              <h3>AI Sebagai Asisten Belajar Mahasiswa </h3>
+              <p class="cert-issuer">Merlin Diana,s.t,M.M.S.I</p>
+              <span class="cert-year">2026</span>
+              <a href="#" class="btn btn-outline btn-sm" data-placeholder="Link sertifikat masih placeholder. Ganti href di index.html.">
+                View Certificate <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Let's build something meaningful together.</h2>
+          <p class="section-desc">Tertarik berkolaborasi, magang, atau sekadar berdiskusi? Silakan hubungi saya.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- GANTI semua kontak di bawah dengan milikmu -->
+          <div class="contact-info reveal">
+            <a href="mailto:priyosasongko025@gmail.com" class="contact-item glass">
+              <i data-lucide="mail"></i>
+              <div><span class="info-label">Email</span><strong>priyosasongko025@gmail.com</strong></div>
+            </a>
+            <a href="https://wa.me/+62 815-7493-3485" target="_blank" rel="noopener noreferrer" class="contact-item glass">
+              <i data-lucide="message-circle"></i>
+              <div><span class="info-label">WhatsApp</span><strong>+62 815-7493-3485</strong></div>
+            </a>
+            <a href="https://github.com/username-kamu" target="_blank" rel="noopener noreferrer" class="contact-item glass">
+              <i data-lucide="github"></i>
+              <div><span class="info-label">GitHub</span><strong>github.com/priyosasongko</strong></div>
+            </a>
+            <a href="https://www.linkedin.com/in/username-kamu" target="_blank" rel="noopener noreferrer" class="contact-item glass">
+              <i data-lucide="linkedin"></i>
+              <div><span class="info-label">LinkedIn</span><strong>linkedin.com/in/Priyo Sasongko</strong></div>
+            </a>
+            <a href="https://www.instagram.com/Prio.___" target="_blank" rel="noopener noreferrer" class="contact-item glass">
+              <i data-lucide="instagram"></i>
+              <div><span class="info-label">Instagram (opsional)</span><strong>@prio.___</strong></div>
+            </a>
+          </div>
+
+          <form id="contactForm" class="contact-form glass reveal" novalidate>
+            <div class="form-group">
+              <label for="name">Nama</label>
+              <input type="text" id="name" name="name" placeholder="Nama lengkap" autocomplete="name" required>
+              <span class="error-message" id="nameError" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@contoh.com" autocomplete="email" required>
+              <span class="error-message" id="emailError" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Tujuan pesan" required>
+              <span class="error-message" id="subjectError" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Pesan</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+              <span class="error-message" id="messageError" role="alert"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message <i data-lucide="send"></i></button>
+            <p id="formStatus" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Priyo Sasongko</strong>
+        <span>Information Systems Student</span>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+        <a href="https://www.linkedin.com/in/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="https://www.instagram.com/username-kamu" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> Priyo Sasongko. All rights reserved.</p>
+      <a href="#home" class="footer-top">Back to top <i data-lucide="arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <!-- Tombol back to top (melayang) -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Kembali ke atas">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Notifikasi kecil (toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== MODAL DETAIL PROYEK ===================== -->
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close icon-btn" type="button" aria-label="Tutup detail proyek">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-media" id="modalMedia" data-initials="PROJECT">
+        <img id="modalImage" src="" alt="">
+      </div>
+
+      <div class="modal-content">
+        <span id="modalCategory" class="modal-category"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalNote" class="modal-note" hidden>Contoh placeholder: konten ini belum merupakan proyek yang dipublikasikan.</p>
+        <p id="modalDescription"></p>
+
+        <div class="modal-grid">
+          <div><h4>Tujuan Proyek</h4><p id="modalGoal"></p></div>
+          <div><h4>Masalah yang Diselesaikan</h4><p id="modalProblem"></p></div>
+          <div><h4>Peran Saya</h4><p id="modalRole"></p></div>
+          <div><h4>Hasil Proyek</h4><p id="modalResult"></p></div>
+        </div>
+
+        <h4>Teknologi</h4>
+        <ul id="modalTech" class="tag-list"></ul>
+
+        <h4>Proses Pengerjaan</h4>
+        <ol id="modalProcess" class="process-list"></ol>
+
+        <div class="modal-links">
+          <a id="modalGithub" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i> GitHub</a>
+          <a id="modalDemo" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i> Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript (urutan penting: ikon, data proyek, lalu script utama) -->
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html

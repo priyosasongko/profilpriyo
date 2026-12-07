@@ -1,0 +1,390 @@
+/* =========================================================
+   PRIYO SASONGKO PORTFOLIO — responsive.css
+   File ini memuat penyesuaian tampilan untuk layar kecil.
+   Harus dimuat SETELAH style.css (sudah diatur di index.html).
+
+   Breakpoint yang dipakai:
+   - 1024px : laptop kecil / tablet landscape
+   - 900px  : tablet (menu berubah menjadi hamburger)
+   - 600px  : smartphone
+   - 400px  : smartphone kecil
+   - hover: none : layar sentuh
+   ========================================================= */
+
+
+/* ---------- LAPTOP KECIL / TABLET LANDSCAPE (maks. 1024px) ---------- */
+@media (max-width: 1024px) {
+  .section {
+    padding: 5rem 0;
+  }
+
+  .hero-grid {
+    gap: 2rem;
+  }
+
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  .nav-menu {
+    gap: 1.25rem;
+  }
+
+  .contact-grid {
+    gap: 2rem;
+  }
+}
+
+
+/* ---------- TABLET (maks. 900px) ---------- */
+@media (max-width: 900px) {
+
+  /* --- Navbar: menu berubah menjadi hamburger --- */
+  .nav-toggle {
+    display: grid;
+  }
+
+  .nav-cv-desktop {
+    display: none;
+  }
+
+  .nav-cv-mobile {
+    display: block;
+    padding-top: 1.1rem;
+  }
+
+  .nav-cv-mobile .btn {
+    width: 100%;
+  }
+
+  /* Ikon hamburger berganti menjadi X saat menu terbuka */
+  .nav-toggle[aria-expanded="true"] .icon-menu {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+
+  /* Panel menu turun dari bawah navbar */
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    padding: 0.5rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    background: var(--modal-bg);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  /* Class "open" ditambahkan oleh script.js saat hamburger ditekan */
+  .nav-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 1rem;
+  }
+
+  /* Indikator menu aktif: garis ungu di sisi kiri */
+  .nav-link::after {
+    top: 20%;
+    bottom: auto;
+    width: 3px;
+    height: 60%;
+    transform: scaleY(0);
+    transform-origin: center;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleY(1);
+  }
+
+  .nav-link.active {
+    color: var(--accent-text);
+  }
+
+  /* --- Hero: satu kolom, foto di atas --- */
+  .hero {
+    padding: 110px 0 60px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-photo {
+    order: -1;
+  }
+
+  .photo-frame {
+    width: min(290px, 70vw);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+  }
+
+  .hero-buttons,
+  .social-links {
+    justify-content: center;
+  }
+
+  /* --- About: satu kolom --- */
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-frame {
+    max-width: 300px;
+  }
+
+  .about-text > p {
+    text-align: center;
+  }
+
+  /* --- Experience & Contact: satu kolom --- */
+  .timeline-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+
+/* ---------- SMARTPHONE (maks. 600px) ---------- */
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  .container {
+    width: min(1140px, 100% - 2rem);
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  /* --- Navbar lebih ramping --- */
+  .nav-container {
+    height: 64px;
+  }
+
+  .nav-menu {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding-inline: 1rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 96px 0 48px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.1rem, 11vw, 2.8rem);
+  }
+
+  .hero-headline {
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .float-chip {
+    display: none; /* disembunyikan agar tampilan HP tidak ramai */
+  }
+
+  /* --- Heading section --- */
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .section-note {
+    font-size: 0.85rem;
+  }
+
+  /* --- About --- */
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* --- Skills, Projects, Certificates: satu kolom --- */
+  .skills-grid,
+  .project-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    padding: 1.4rem;
+  }
+
+  /* Tombol filter mudah ditekan dan tersusun rapi */
+  .filter-bar {
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .project-actions .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  /* --- Timeline --- */
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    left: -1.5rem;
+  }
+
+  /* --- Contact --- */
+  .contact-form {
+    padding: 1.4rem;
+  }
+
+  .contact-item {
+    padding: 1rem;
+  }
+
+  /* --- Footer: rata tengah --- */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* --- Modal: hampir layar penuh di HP --- */
+  .modal {
+    padding: 0.75rem;
+  }
+
+  .modal-dialog {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .modal-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .modal-content {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-links .btn {
+    flex: 1 1 100%;
+  }
+
+  /* --- Tombol melayang --- */
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+    width: 46px;
+    height: 46px;
+  }
+
+  .toast {
+    bottom: 5rem;
+  }
+}
+
+
+/* ---------- SMARTPHONE KECIL (maks. 400px) ---------- */
+@media (max-width: 400px) {
+  .hero-name {
+    font-size: 2rem;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    padding-inline: 1.1rem;
+  }
+
+  .photo-frame {
+    width: min(250px, 72vw);
+  }
+}
+
+
+/* ---------- LAYAR SENTUH (HP / tablet) ---------- */
+/* Efek hover yang menggeser kartu dimatikan agar tidak "menempel" setelah disentuh */
+@media (hover: none) {
+  .project-card:hover,
+  .cert-card:hover,
+  .contact-item:hover,
+  .timeline-item:hover,
+  .btn-primary:hover,
+  .btn-outline:hover {
+    transform: none;
+  }
+
+  .project-card:hover .project-thumb img {
+    transform: none;
+  }
+}
